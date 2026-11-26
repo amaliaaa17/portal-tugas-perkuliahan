@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Academic - Portal Tugas & Perkuliahan | Salwa Della Amalia (240511150)</title>
+  <meta name="description"
+    content="Sistem Manajemen Pertemuan, Materi, dan Tugas Perkuliahan Mahasiswa Teknik Informatika (Tugas Individu & Kelompok).">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="top-header">
+    <div class="container top-header-inner">
+      <div class="brand-section" id="brand-home-btn" title="Kembali ke Beranda">
+        <div class="brand-logo"><span class="brand-icon-glyph">🎓</span></div>
+        <div class="brand-info">
+          <h1>My Academic</h1>
+          <p>Sistem Pengorganisasian Tugas & Materi Perkuliahan</p>
+        </div>
+      </div>
+
+      <!-- User Auth Area -->
+      <div class="user-auth-area">
+        <!-- Notification Center Bell -->
+        <div class="notif-wrapper" id="notif-wrapper">
+          <button type="button" class="btn-notif-bell" id="btn-notif-bell" title="Pusat Pemberitahuan Tenggat Tugas"
+            aria-label="Pemberitahuan Tugas">
+            <span class="bell-icon">🔔</span>
+            <span class="notif-badge-pill hidden" id="notif-badge-counter">0</span>
+          </button>
+
+          <!-- Translucent Backdrop for Dropdown Popover -->
+          <div class="notif-backdrop hidden" id="notif-backdrop" style="display: none;"></div>
+
+          <!-- Dropdown Popover Pusat Pemberitahuan -->
+          <div class="notif-dropdown hidden" id="notif-dropdown" style="display: none;">
+            <div class="notif-dropdown-header">
+              <div class="notif-header-title">
+                <span class="icon">🔔</span>
+                <h4>Pengingat Tugas Kuliah</h4>
+              </div>
+              <div class="notif-header-right">
+                <span class="notif-header-tag" id="notif-header-summary">0 Belum Selesai</span>
+                <button type="button" class="notif-close-btn" id="btn-close-notif" title="Tutup Pemberitahuan"
+                  aria-label="Tutup">&times;</button>
+              </div>
+            </div>
+
+            <div class="notif-filter-tabs" id="notif-filter-tabs">
+              <button type="button" class="notif-tab active" data-notif-tab="all">Semua</button>
+              <button type="button" class="notif-tab tab-danger" data-notif-tab="overdue">⚠️ Lewat Tenggat</button>
+              <button type="button" class="notif-tab tab-warning" data-notif-tab="approaching">⏳ Mendekati</button>
+            </div>
+
+            <div class="notif-list-body" id="notif-list-body">
+              <!-- Diisi dinamis lewat app.js -->
+            </div>
+
+            <div class="notif-dropdown-footer">
+              <button type="button" class="btn-notif-action" id="btn-enable-browser-notif"
+                title="Aktifkan pengingat desktop">
+                <span>📢</span>
+                <span id="label-browser-notif">Aktifkan Pengingat Desktop</span>
+              </button>
+              <button type="button" class="btn-notif-close-footer" id="btn-close-notif-footer" title="Tutup Panel">
+                Tutup ✕
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badge Saat Login -->
+        <div class="user-badge" id="header-user-badge">
+          <div class="user-avatar" id="header-user-avatar">SA</div>
+          <div class="user-details">
+            <span class="user-name" id="header-user-name">Salwa Della Amalia</span>
+            <span class="user-role" id="header-user-role">S1 Teknik Informatika • NIM: 240511150</span>
+          </div>
+          <button type="button" class="btn-logout" id="btn-logout" title="Keluar / Logout Akun Mahasiswa">
+            <span class="logout-icon">🚪</span>
+            <span class="logout-text">Keluar</span>
+          </button>
+        </div>
+
+        <!-- Badge Saat Belum Login -->
+        <div class="guest-badge hidden" id="header-guest-badge">
+          <span class="guest-icon">🔒</span>
+          <span class="guest-text">Portal Mahasiswa Terkunci</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sub Header / Status Bar (Tampil setelah login) -->
+  <section class="sub-header" id="app-sub-header">
+    <div class="container sub-header-inner">
+      <div class="sub-header-left">
+        <div class="academic-period">
+          <span>Tahun Akademik:</span>
+          <span class="period-pill">2026/2027 Ganjil</span>
+        </div>
+
+        <!-- Nuansa Warna Merah Dropdown Picker -->
+        <div class="theme-nuance-wrapper" id="theme-nuance-wrapper">
+          <button type="button" class="btn-theme-nuance" id="btn-theme-nuance" title="Pilih Nuansa Warna Merah">
+            <span class="theme-dot" id="current-theme-dot"></span>
+            <span class="theme-label" id="current-theme-label">💎 Ruby Royale</span>
+            <span class="theme-chevron">▼</span>
+          </button>
+          <div class="theme-dropdown-menu hidden" id="theme-dropdown-menu">
+            <div class="theme-dropdown-header">Nuansa Warna Merah</div>
+            <button type="button" class="theme-opt-btn active" data-theme="ruby-royale">
+              <span class="opt-swatch swatch-ruby"></span>
+              <div class="opt-info">
+                <strong>Ruby Royale (Default)</strong>
+                <small>Crimson Ruby cerah & modern</small>
+              </div>
+            </button>
+            <button type="button" class="theme-opt-btn" data-theme="velvet-wine">
+              <span class="opt-swatch swatch-wine"></span>
+              <div class="opt-info">
+                <strong>Velvet Burgundy</strong>
+                <small>Maroon anggur klasik & mewah</small>
+              </div>
+            </button>
+            <button type="button" class="theme-opt-btn" data-theme="sunset-rose">
+              <span class="opt-swatch swatch-sunset"></span>
+              <div class="opt-info">
+                <strong>Sunset Coral</strong>
+                <small>Gradasi merah koral hangat</small>
+              </div>
+            </button>
+            <button type="button" class="theme-opt-btn" data-theme="midnight-cherry">
+              <span class="opt-swatch swatch-cherry"></span>
+              <div class="opt-info">
+                <strong>Midnight Cherry</strong>
+                <small>Dark cherry elegan & berenergi</small>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-summary">
+        <div class="stat-item" id="stat-pill-mk" title="Total Mata Kuliah Semester 5">
+          <span>📚 Total MK:</span>
+          <strong id="stat-total-mk">8</strong>
+        </div>
+        <div class="stat-item" id="stat-pill-pertemuan" title="Total Sesi Pertemuan Kuliah">
+          <span>📅 Total Pertemuan:</span>
+          <strong id="stat-total-pertemuan">0</strong>
+        </div>
+        <div class="stat-item" id="stat-pill-tasks" title="Tugas yang belum diselesaikan">
+          <span>📝 Tugas Belum Selesai:</span>
+          <strong id="stat-pending-tasks" style="color: var(--accent-rose);">0</strong>
+        </div>
+        <button type="button" class="btn-sound-toggle" id="btn-sound-toggle"
+          title="Aktifkan/Bisukan Efek Suara Interaktif">
+          <span id="sound-icon">🔊</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- ==========================================
+           VIEW 0: HALAMAN LOGIN MAHASISWA
+           ========================================== -->
+      <section id="view-login" class="view-section active">
+        <div class="login-wrapper">
+          <div class="login-card">
+
+            <!-- Panel Kiri: Informasi Akademik & Hero -->
+            <div class="login-hero-panel">
+              <div class="login-hero-header">
+                <div class="hero-brand-badge">
+                  <svg class="hero-badge-svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                  </svg>
+                  <span class="hero-badge-text">Portal Akademik Mahasiswa</span>
+                </div>
+                <span class="hero-semester-pill">Semester 5 Ganjil</span>
+              </div>
+
+              <div class="login-hero-body">
+                <h2 class="hero-title">Sistem Manajemen Materi &amp; Tugas Perkuliahan</h2>
+                <p class="hero-desc">
+                  Platform terpadu untuk mengelola jadwal mata kuliah, catatan pertemuan, materi ajar, serta pemantauan
+                  tenggat tugas perkuliahan secara terstruktur.
+                </p>
+
+                <div class="hero-features-list">
+                  <div class="hero-feature-item">
+                    <span class="feature-icon-box" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                      </svg>
+                    </span>
+                    <div class="feature-text">
+                      <strong>8 Mata Kuliah Terintegrasi</strong>
+                      <small>Jadwal perkuliahan, sesi pertemuan, dan modul materi ajar</small>
+                    </div>
+                  </div>
+                  <div class="hero-feature-item">
+                    <span class="feature-icon-box" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                        <line x1="16" y1="2" x2="16" y2="6" />
+                        <line x1="8" y1="2" x2="8" y2="6" />
+                        <line x1="3" y1="10" x2="21" y2="10" />
+                        <path d="m9 16 2 2 4-4" />
+                      </svg>
+                    </span>
+                    <div class="feature-text">
+                      <strong>Manajemen Tugas &amp; Tenggat Waktu</strong>
+                      <small>Pemantauan status pengumpulan tugas individu dan kelompok</small>
+                    </div>
+                  </div>
+                  <div class="hero-feature-item">
+                    <span class="feature-icon-box" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <path d="m9 12 2 2 4-4" />
+                      </svg>
+                    </span>
+                    <div class="feature-text">
+                      <strong>Penyimpanan Dokumen Terjamin</strong>
+                      <small>Lampiran tugas dan arsip perkuliahan tersimpan secara aman</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="login-hero-footer">
+                <div class="default-student-pill">
+                  <span class="student-avatar-micro">SA</span>
+                  <div class="student-info-micro">
+                    <strong>Salwa Della Amalia</strong>
+                    <small>NIM: 240511150 • S1 Teknik Informatika</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel Kanan: Form Autentikasi Mahasiswa -->
+            <div class="login-form-panel">
+              <div class="login-form-header">
+                <div class="login-greeting-tag">Autentikasi Mahasiswa</div>
+                <h3 class="login-card-title">Masuk ke Akun Anda</h3>
+                <p class="login-card-subtitle">Masukkan email dan kata sandi akun Supabase untuk mengakses ruang
+                  perkuliahan.</p>
+              </div>
+
+              <form id="form-student-login" class="student-login-form">
+                <div class="form-group">
+                  <label for="input-login-nim" class="form-label">
+                    Email Akun <span class="required">*</span>
+                  </label>
+                  <div class="input-with-icon">
+                    <span class="field-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                      </svg>
+                    </span>
+                    <input type="email" id="input-login-nim" class="form-control input-login" required
+                      placeholder="nama@email.com" autocomplete="username">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="label-row-between">
+                    <label for="input-login-password" class="form-label">
+                      Kata Sandi <span class="required">*</span>
+                    </label>
+                    <button type="button" class="forgot-link-btn" id="btn-forgot-password"
+                      title="Kirim tautan reset kata sandi">Lupa Kata Sandi?</button>
+                  </div>
+                  <div class="input-with-icon">
+                    <span class="field-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                      </svg>
+                    </span>
+                    <input type="password" id="input-login-password" class="form-control input-login" required
+                      placeholder="Masukkan kata sandi akun" autocomplete="current-password">
+                    <button type="button" class="btn-toggle-password" id="btn-toggle-password"
+                      title="Lihat/Sembunyikan Kata Sandi" tabindex="-1" aria-label="Lihat Kata Sandi">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="login-options-row">
+                  <label class="remember-label">
+                    <input type="checkbox" id="check-remember-me" checked>
+                    <span>Ingat sesi saya di perangkat ini</span>
+                  </label>
+                </div>
+
+                <div id="login-error-msg" class="login-alert-danger hidden">
+                  <span class="error-icon" aria-hidden="true">⚠️</span>
+                  <span id="login-error-text">Email atau kata sandi tidak sesuai. Silakan periksa kembali.</span>
+                </div>
+
+                <button type="submit" class="btn-primary btn-submit-login" id="btn-submit-login">
+                  <span>Masuk ke Dashboard Kuliah</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+              </form>
+
+              <div class="login-panel-footer">
+                <div class="system-security-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                  <span>Portal Akademik Terverifikasi • ADPL 2026/2027</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!--==========================================
+           VIEW 1: DASHBOARD DAFTAR MATA KULIAH
+           ========================================== -->
+      <section id="view-dashboard" class="view-section">
+        <div class="dashboard-layout" id="dashboard-layout">
+
+          <!-- WRAPPER SIDEBAR DENGAN SATU TOMBOL TOGGLE ">" TUNGGAL PRESISI -->
+          <div class="sidebar-shell" id="sidebar-shell">
+
+            <!-- DOCK MINI SAAT SIDEBAR TERTUTUP (IKON VEKTOR SELARAS TEMA MAROON) -->
+            <div class="sidebar-collapsed-dock hidden" id="sidebar-collapsed-dock">
+              <div class="dock-avatar-badge" id="dock-profile-btn" data-dock-tooltip="Salwa Della Amalia (240511150)"
+                title="Salwa Della Amalia (NIM: 240511150)">
+                <span id="dock-user-avatar">SA</span>
+                <span class="dock-online-dot"></span>
+              </div>
+
+              <div class="dock-divider"></div>
+
+              <div class="dock-nav-list">
+                <!-- 1. Semua Mata Kuliah -->
+                <button type="button" class="dock-icon-btn active" data-dock-action="all"
+                  data-dock-tooltip="Semua Mata Kuliah" title="Semua Mata Kuliah (8)">
+                  <svg class="dock-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                    <path d="M8 7h6" />
+                    <path d="M8 11h8" />
+                  </svg>
+                  <small class="dock-badge" id="dock-badge-mk">8</small>
+                </button>
+
+                <!-- 2. Tugas Belum Selesai -->
+                <button type="button" class="dock-icon-btn" data-dock-action="pending"
+                  data-dock-tooltip="Tugas Belum Selesai" title="Tugas Belum Selesai">
+                  <svg class="dock-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                    <path d="m9 14 2 2 4-4" />
+                  </svg>
+                  <small class="dock-badge rose" id="dock-badge-pending">0</small>
+                </button>
+
+                <!-- 3. Jadwal Kuliah Hari Ini -->
+                <button type="button" class="dock-icon-btn" data-dock-action="today"
+                  data-dock-tooltip="Jadwal Kuliah Hari Ini" title="Jadwal Kuliah Hari Ini">
+                  <svg class="dock-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                  </svg>
+                </button>
+
+                <!-- 4. Kalender Deadline Tugas -->
+                <button type="button" class="dock-icon-btn" data-dock-action="calendar"
+                  data-dock-tooltip="Kalender Deadline Tugas" title="Kalender Deadline Tugas">
+                  <svg class="dock-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                    <path d="M8 14h.01" />
+                    <path d="M12 14h.01" />
+                    <path d="M16 14h.01" />
+                    <path d="M8 18h.01" />
+                    <path d="M12 18h.01" />
+                  </svg>
+                </button>
+
+                <div class="dock-divider dock-divider-sub"></div>
+
+                <!-- 5. Jam Saat Ini -->
+                <button type="button" class="dock-icon-btn" data-dock-action="clock" data-dock-tooltip="Jam Saat Ini"
+                  title="Jam Saat Ini">
+                  <svg class="dock-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </button>
+
+                <!-- 6. Agenda Tugas Terdekat -->
+                <button type="button" class="dock-icon-btn" data-dock-action="agenda"
+                  data-dock-tooltip="Agenda & Tenggat Terdekat" title="Agenda Tugas Terdekat">
+                  <svg class="dock-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                  </svg>
+                </button>
+
+                <!-- 7. Catatan Cepat Kuliah -->
+                <button type="button" class="dock-icon-btn" data-dock-action="notes"
+                  data-dock-tooltip="Catatan Cepat Kuliah" title="Catatan Cepat Kuliah">
+                  <svg class="dock-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- SIDEBAR PINGGIR DASHBOARD MAHASISWA -->
+            <aside class="dashboard-sidebar" id="dashboard-sidebar">
+
+              <!-- 1. Mini Card Identitas Profil Mahasiswa -->
+              <div class="sidebar-card sidebar-profile-card" id="sidebar-profile-card"
+                title="Profil Mahasiswa: Salwa Della Amalia">
+                <div class="sidebar-avatar-wrapper">
+                  <div class="sidebar-avatar" id="sidebar-user-avatar">SA</div>
+                  <span class="sidebar-status-dot" title="Status: Mahasiswa Aktif"></span>
+                </div>
+                <div class="sidebar-profile-info">
+                  <div class="sidebar-student-name-row">
+                    <h4 class="sidebar-student-name">
+                      <span id="sidebar-user-name">Salwa Della Amalia</span>
+                    </h4>
+                    <button type="button" class="btn-sidebar-single-chevron is-open" id="btn-sidebar-single-toggle"
+                      aria-label="Sidebar">
+                      <span class="chevron-icon-symbol">&gt;</span>
+                    </button>
+                  </div>
+                  <p class="sidebar-student-nim" id="sidebar-user-nim">NIM: 240511150</p>
+                  <div class="sidebar-badge-row">
+                    <span class="sidebar-role-pill">TI24D • S1 TI</span>
+                    <span class="sidebar-status-pill">🟢 Aktif Kuliah</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Navigasi & Filter Cepat Sidebar -->
+              <div class="sidebar-card sidebar-nav-card">
+                <div class="sidebar-card-header">
+                  <div class="sidebar-card-title-group">
+                    <span class="sidebar-card-icon">🧭</span>
+                    <span class="sidebar-card-title">Navigasi Portal</span>
+                  </div>
+                </div>
+                <nav class="sidebar-nav-menu">
+                  <button type="button" class="sidebar-nav-item active" id="side-nav-all" data-side-filter="all">
+                    <span class="side-item-icon">📚</span>
+                    <span class="side-item-label">Semua Mata Kuliah</span>
+                    <span class="side-item-badge" id="side-badge-total-mk">8</span>
+                  </button>
+                  <button type="button" class="sidebar-nav-item" id="side-nav-pending" data-side-filter="pending">
+                    <span class="side-item-icon">📝</span>
+                    <span class="side-item-label">Tugas Belum Selesai</span>
+                    <span class="side-item-badge badge-rose" id="side-badge-pending-tasks">0</span>
+                  </button>
+                  <button type="button" class="sidebar-nav-item" id="side-nav-today" data-side-filter="today">
+                    <span class="side-item-icon">⚡</span>
+                    <span class="side-item-label">Jadwal Kuliah Hari Ini</span>
+                    <span class="side-item-badge badge-blue" id="side-badge-today">Senin</span>
+                  </button>
+                  <button type="button" class="sidebar-nav-item" id="side-nav-calendar">
+                    <span class="side-item-icon">🗓️</span>
+                    <span class="side-item-label">Kalender Deadline Tugas</span>
+                    <span class="side-item-badge" id="side-badge-calendar-tasks">0</span>
+                  </button>
+                </nav>
+              </div>
+
+              <!-- 3. Jam & Waktu Akademik Saat Ini (Real-Time Digital Clock Widget) -->
+              <div class="sidebar-card sidebar-pomodoro-widget" id="sidebar-pomodoro-widget">
+                <div class="sidebar-card-header">
+                  <div class="sidebar-card-title-group">
+                    <span class="sidebar-card-icon">🕒</span>
+                    <span class="sidebar-card-title">Jam Saat Ini</span>
+                  </div>
+                  <span class="timer-mode-tag" id="pomodoro-mode-tag">🌙 Dini Hari</span>
+                </div>
+                <div class="digital-clock-body">
+                  <div class="digital-clock-screen">
+                    <div class="digital-clock-main-row">
+                      <span class="digital-clock-time" id="pomodoro-time-display">00:00</span>
+                      <span class="digital-clock-zone" id="clock-zone-display">WIB</span>
+                    </div>
+                    <div class="digital-clock-date" id="live-clock-date">Memuat tanggal...</div>
+                  </div>
+
+                  <div class="live-clock-status-bar" id="live-clock-status">
+                    ✨ Memantau jadwal kuliah aktif
+                  </div>
+
+                  <div class="pomodoro-actions">
+                    <button type="button" class="btn-pomo-action primary" id="btn-pomodoro-mode"
+                      title="Ubah Format Tampilan Jam (24 Jam / 12 Jam AM-PM)">🕒 Format 24 Jam</button>
+                    <button type="button" class="btn-pomo-action" id="btn-pomodoro-start"
+                      title="Filter jadwal kuliah hari ini">📅 Jadwal Hari Ini</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5. Quick Notes Scratchpad Widget -->
+              <div class="sidebar-card sidebar-notes-widget" id="sidebar-notes-widget">
+                <div class="sidebar-card-header">
+                  <div class="sidebar-card-title-group">
+                    <span class="sidebar-card-icon">📝</span>
+                    <span class="sidebar-card-title">Catatan Cepat Kuliah</span>
+                  </div>
+                  <span class="notes-autosave-indicator" id="notes-save-status">Tersimpan</span>
+                </div>
+                <div class="sidebar-notes-body">
+                  <textarea id="sidebar-quick-notes" class="quick-notes-textarea"
+                    placeholder="Tulis catatan penting atau pengingat tugas di sini... (otomatis tersimpan)"></textarea>
+                </div>
+              </div>
+
+              <!-- 6. Agenda Tugas Terdekat (Upcoming Tasks Widget) -->
+              <div class="sidebar-card sidebar-tasks-widget" id="sidebar-tasks-widget">
+                <div class="sidebar-card-header">
+                  <div class="sidebar-card-title-group">
+                    <span class="sidebar-card-icon">⏳</span>
+                    <span class="sidebar-card-title">Agenda Tugas Terdekat</span>
+                  </div>
+                  <span class="sidebar-urgent-tag hidden" id="sidebar-urgent-tag">1 Lewat Tenggat</span>
+                </div>
+
+                <!-- Filter Tabs Agenda Sesuai Deadline -->
+                <div class="sidebar-agenda-tabs" id="sidebar-agenda-tabs">
+                  <button type="button" class="agenda-tab active" data-agenda-tab="all">Semua</button>
+                  <button type="button" class="agenda-tab" data-agenda-tab="approaching">⏳ Mendekati</button>
+                  <button type="button" class="agenda-tab tab-danger" data-agenda-tab="overdue">⚠️ Lewat
+                    Tenggat</button>
+                  <button type="button" class="agenda-tab tab-success" data-agenda-tab="completed">✓
+                    Dikumpulkan</button>
+                </div>
+
+                <div class="sidebar-tasks-list" id="sidebar-upcoming-tasks-list">
+                  <!-- Di-generate dinamis lewat app.js -->
+                </div>
+              </div>
+
+              <!-- 7. Mini Jadwal Mingguan -->
+              <div class="sidebar-card sidebar-schedule-widget">
+                <div class="sidebar-card-header">
+                  <div class="sidebar-card-title-group">
+                    <span class="sidebar-card-icon">📅</span>
+                    <span class="sidebar-card-title">Jadwal Kuliah Mingguan</span>
+                  </div>
+                </div>
+                <div class="schedule-day-tabs" id="sidebar-schedule-tabs">
+                  <button type="button" class="sched-tab active" data-day="Senin">Sen</button>
+                  <button type="button" class="sched-tab" data-day="Selasa">Sel</button>
+                  <button type="button" class="sched-tab" data-day="Rabu">Rab</button>
+                  <button type="button" class="sched-tab" data-day="Kamis">Kam</button>
+                </div>
+                <div class="schedule-mini-list" id="sidebar-schedule-list">
+                  <!-- Di-generate dinamis lewat app.js -->
+                </div>
+              </div>
+
+              <!-- 8. Informasi Sistem & Aksi Cepat -->
+              <div class="sidebar-card sidebar-info-card">
+                <div class="sidebar-card-header">
+                  <div class="sidebar-card-title-group">
+                    <span class="sidebar-card-icon">💾</span>
+                    <span class="sidebar-card-title">Penyimpanan Browser</span>
+                  </div>
+                  <span class="storage-status-pill">Aktif</span>
+                </div>
+                <div class="sidebar-info-body">
+                  <p class="sidebar-info-subtext">IndexedDB &amp; LocalStorage Aktif</p>
+                  <div class="sidebar-info-actions">
+                    <button type="button" class="btn-side-action" id="btn-side-guide" title="Buka Petunjuk Penggunaan">
+                      📘 Panduan Web
+                    </button>
+                    <button type="button" class="btn-side-action text-danger" id="btn-side-reset"
+                      title="Kembalikan data ke awal">
+                      🔄 Reset Seluruh Data
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </aside>
+          </div>
+
+          <!-- AREA UTAMA DASHBOARD -->
+          <div class="dashboard-main-area">
+
+            <!-- Welcome Hero Banner -->
+            <div class="dashboard-hero-banner" id="dashboard-hero-banner">
+              <!-- Floating Ambient Glowing Bokeh Orbs -->
+              <div class="hero-glow-orb orb-1"></div>
+              <div class="hero-glow-orb orb-2"></div>
+
+              <div class="hero-banner-content">
+                <div class="hero-greeting-pill">
+                  <span>✨</span>
+                  <span id="hero-period-label">Semester 5 • Tahun Akademik 2026/2027 Ganjil</span>
+                </div>
+                <h2 class="hero-greeting-title">
+                  <span id="hero-greeting-text">Halo</span>, <span id="hero-user-name">Salwa Della Amalia</span>! <span
+                    class="wave-hand">👋</span>
+                </h2>
+                <p class="hero-greeting-subtitle">
+                  Pantau 8 mata kuliah, kelola sesi pertemuan, unduh materi modul, serta monitor batas waktu tugas
+                  individu dan kelompok Teknik Informatika Anda secara interaktif.
+                </p>
+
+                <!-- Interactive Clickable Stat Chips -->
+                <div class="hero-stats-row">
+                  <button type="button" class="hero-stat-chip chip-clickable" id="chip-filter-courses"
+                    title="Klik untuk langsung melihat daftar 8 Mata Kuliah">
+                    <span class="chip-icon">📚</span>
+                    <span class="chip-num" id="hero-stat-courses">8</span>
+                    <span class="chip-label">Mata Kuliah</span>
+                    <span class="chip-arrow">↓</span>
+                  </button>
+                  <button type="button" class="hero-stat-chip chip-clickable" id="chip-filter-meetings"
+                    title="Total sesi pertemuan kuliah aktif">
+                    <span class="chip-icon">📅</span>
+                    <span class="chip-num" id="hero-stat-meetings">0</span>
+                    <span class="chip-label">Sesi Pertemuan</span>
+                    <span class="chip-arrow">⚡</span>
+                  </button>
+                  <button type="button" class="hero-stat-chip chip-clickable warning" id="chip-filter-tasks"
+                    title="Klik untuk memfilter mata kuliah dengan tugas belum selesai">
+                    <span class="chip-icon">📝</span>
+                    <span class="chip-num" id="hero-stat-tasks">0</span>
+                    <span class="chip-label">Tugas Belum Selesai</span>
+                    <span class="chip-arrow">🎯</span>
+                  </button>
+                </div>
+
+                <!-- Hero Quick Actions Bar -->
+                <div class="hero-quick-actions">
+                  <button type="button" class="btn-hero-action" id="btn-hero-quick-task"
+                    title="Fokuskan ke tugas yang belum selesai">
+                    <span>⚡ Filter Tugas Aktif</span>
+                  </button>
+                  <button type="button" class="btn-hero-action" id="btn-hero-calendar"
+                    title="Lihat Kalender Jadwal & Deadline Tugas">
+                    <span>🗓️ Kalender Deadline</span>
+                  </button>
+                  <button type="button" class="btn-hero-action" id="btn-hero-focus-timer"
+                    title="Lihat Jam & Waktu Akademik Saat Ini">
+                    <span>🕒 Jam Saat Ini</span>
+                  </button>
+                  <button type="button" class="btn-hero-action" id="btn-hero-theme-toggle"
+                    title="Ubah Nuansa Warna Tampilan Merah">
+                    <span>🎨 Ganti Nuansa</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="hero-banner-decoration">
+                <div class="hero-deco-badge" id="hero-deco-badge" title="Kelas Teknik Informatika TI24D & TI25D">
+                  <span class="hero-deco-icon">🎓</span>
+                  <span class="hero-deco-sub">TI24D & TI25D</span>
+                  <span class="hero-deco-tag">Aktif</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Alert Banner: Tugas Mendekati Deadline & Lewat Tenggat -->
+            <div class="deadline-alert-banner hidden" id="dashboard-deadline-alert">
+              <div class="alert-banner-icon" id="alert-banner-icon">⚠️</div>
+              <div class="alert-banner-content">
+                <div class="alert-banner-title" id="alert-banner-title">Peringatan Tenggat Tugas</div>
+                <p class="alert-banner-desc" id="alert-banner-desc">Ada tugas yang mendekati batas waktu atau telah
+                  lewat tenggat.</p>
+              </div>
+              <div class="alert-banner-actions">
+                <button type="button" class="btn-alert-action" id="btn-banner-view-agenda">
+                  Lihat di Agenda Terdekat →
+                </button>
+                <button type="button" class="btn-alert-dismiss" id="btn-banner-dismiss" title="Tutup pemberitahuan ini">
+                  &times;
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel Hasil Langsung Saat Fitur Navigasi Portal Diklik -->
+            <div class="portal-active-view-panel hidden" id="portal-active-view-panel">
+              <!-- Menampilkan isi langsung: Tugas Belum Selesai / Jadwal Kuliah Hari Ini -->
+            </div>
+
+            <!-- Toolbar: Search & Filter Hari -->
+            <div class="dashboard-toolbar" id="dashboard-courses-toolbar">
+              <div class="search-box">
+                <span style="font-size: 1rem;">🔍</span>
+                <input type="text" id="input-search-mk" placeholder="Cari nama mata kuliah, kode kelas, atau ruangan..."
+                  autocomplete="off">
+                <button type="button" class="btn-clear-search hidden" id="btn-clear-search"
+                  title="Bersihkan pencarian">✕</button>
+              </div>
+
+              <div class="filter-tags" id="day-filters">
+                <button class="filter-btn active" data-day="all">Semua Hari <span class="filter-count"
+                    id="count-all">(8)</span></button>
+                <button class="filter-btn" data-day="Senin">Senin <span class="filter-count"
+                    id="count-senin">(2)</span></button>
+                <button class="filter-btn" data-day="Selasa">Selasa <span class="filter-count"
+                    id="count-selasa">(2)</span></button>
+                <button class="filter-btn" data-day="Rabu">Rabu <span class="filter-count"
+                    id="count-rabu">(2)</span></button>
+                <button class="filter-btn" data-day="Kamis">Kamis <span class="filter-count"
+                    id="count-kamis">(2)</span></button>
+              </div>
+            </div>
+
+            <!-- Grid 8 Mata Kuliah -->
+            <div class="courses-grid" id="courses-grid">
+              <!-- Populated dynamically via app.js -->
+            </div>
+
+            <!-- ==========================================
+                 KALENDER AKADEMIK & JADWAL DEADLINE TUGAS
+                 ========================================== -->
+            <div class="dashboard-calendar-card" id="dashboard-calendar-section" style="margin-top: 1.5rem;">
+              <div class="calendar-card-header">
+                <div class="calendar-title-group">
+                  <span class="calendar-header-icon">🗓️</span>
+                  <div>
+                    <h3 class="calendar-main-title">Kalender Tugas & Jadwal Deadline Perkuliahan</h3>
+                    <p class="calendar-sub-title" id="cal-month-summary">Setiap tugas dan batas waktu pengumpulan
+                      langsung tercantum di dalam kotak tanggal kalender.</p>
+                  </div>
+                </div>
+
+                <div class="calendar-controls-group">
+                  <div class="cal-month-nav">
+                    <button type="button" class="btn-cal-nav" id="btn-cal-prev" title="Bulan Sebelumnya">◀</button>
+                    <span class="cal-current-month" id="cal-month-year-label">November 2026</span>
+                    <button type="button" class="btn-cal-nav" id="btn-cal-next" title="Bulan Berikutnya">▶</button>
+                  </div>
+                  <button type="button" class="btn-cal-today" id="btn-cal-today"
+                    title="Kembali ke Bulan & Tanggal Hari Ini">📍 Hari Ini</button>
+                  <button type="button" class="btn-cal-toggle" id="btn-cal-toggle-view"
+                    title="Sembunyikan / Tampilkan Kalender">▾ Sembunyikan</button>
+                </div>
+              </div>
+
+              <div class="calendar-collapsible-body" id="calendar-collapsible-body">
+                <!-- Pintasan Bulan yang Memiliki Tugas & Keterangan Warna -->
+                <div class="calendar-meta-bar">
+                  <div class="calendar-legend">
+                    <span class="cal-legend-item"><span class="cal-dot overdue"></span> Lewat Tenggat</span>
+                    <span class="cal-legend-item"><span class="cal-dot approaching"></span> Hari Ini / Mendekati</span>
+                    <span class="cal-legend-item"><span class="cal-dot upcoming"></span> Akan Datang</span>
+                    <span class="cal-legend-item"><span class="cal-dot completed"></span> Sudah Dikumpulkan</span>
+                    <span class="cal-legend-item"><span class="cal-dot meeting"></span> Sesi Pertemuan</span>
+                  </div>
+                  <div class="cal-task-month-jumps" id="cal-task-month-jumps">
+                    <!-- Pintasan cepat ke bulan yang memiliki tugas -->
+                  </div>
+                </div>
+
+                <!-- Grid 7 Hari Kalender -->
+                <div class="calendar-grid-container">
+                  <div class="calendar-weekdays-row">
+                    <div class="cal-weekday">Senin</div>
+                    <div class="cal-weekday">Selasa</div>
+                    <div class="cal-weekday">Rabu</div>
+                    <div class="cal-weekday">Kamis</div>
+                    <div class="cal-weekday">Jumat</div>
+                    <div class="cal-weekday weekend">Sabtu</div>
+                    <div class="cal-weekday weekend">Minggu</div>
+                  </div>
+                  <div class="calendar-days-grid" id="calendar-days-grid">
+                    <!-- Kotak tanggal & daftar tugas di-render dinamis oleh app.js -->
+                  </div>
+                </div>
+
+                <!-- Panel Detail Tanggal yang Diklik -->
+                <div class="cal-selected-day-panel" id="cal-selected-day-panel">
+                  <!-- Menampilkan rincian tugas & pertemuan pada tanggal yang dipilih -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==========================================
+           VIEW 2: DETAIL RUANG MATA KULIAH & PERTEMUAN
+           ========================================== -->
+      <section id="view-course-detail" class="view-section">
+
+        <!-- Breadcrumb & Course Header Banner -->
+        <div class="course-detail-header">
+          <nav class="breadcrumb">
+            <a class="breadcrumb-link" id="btn-back-dashboard">
+              <span>←</span> Kembali ke Daftar Kelas Kuliah
+            </a>
+            <span>/</span>
+            <span id="breadcrumb-current-mk" style="font-weight: 600; color: var(--text-main);">Mata Kuliah</span>
+          </nav>
+
+          <div class="detail-header-content">
+            <div class="detail-title-group">
+              <div class="detail-badges">
+                <span class="detail-pill highlight" id="detail-code">TI24D</span>
+                <span class="detail-pill" id="detail-day-time">Senin 13:00 - 15:30</span>
+                <span class="detail-pill" id="detail-room">Mahdor D 406</span>
+                <span class="detail-pill" id="detail-faculty">FT T. Informatika</span>
+              </div>
+              <h2 id="detail-course-name">Analisis dan Design PL</h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pertemuan Action Bar -->
+        <div class="meetings-toolbar">
+          <div class="meetings-count-title">
+            <span>Daftar Sesi Pertemuan</span>
+            <span class="count-badge" id="badge-meeting-count">0 Pertemuan</span>
+          </div>
+
+          <button class="btn-primary" id="btn-open-add-meeting">
+            <span>+</span> Tambah Pertemuan Baru
+          </button>
+        </div>
+
+        <!-- Meetings Dynamic Container -->
+        <div class="meetings-container" id="meetings-container">
+          <!-- Populated dynamically via app.js -->
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==========================================
+       MODAL 1: TAMBAH / EDIT PERTEMUAN BARU
+       ========================================== -->
+  <div class="modal-overlay" id="modal-add-meeting">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-meeting-title">📅 Tambah Sesi Pertemuan Baru</h3>
+        <button class="modal-close-btn" data-close-modal="modal-add-meeting">&times;</button>
+      </div>
+      <form id="form-add-meeting">
+        <input type="hidden" id="edit-meeting-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Nomor Pertemuan <span class="required">*</span></label>
+            <input type="number" id="input-meeting-number" class="form-control" min="1" max="32" required
+              placeholder="Contoh: 1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Topik / Judul Pertemuan <span class="required">*</span></label>
+            <input type="text" id="input-meeting-title" class="form-control" required
+              placeholder="Contoh: Pengantar Unified Modeling Language (UML)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tanggal Pelaksanaan Kuliah</label>
+            <input type="date" id="input-meeting-date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lampirkan Dokumen Sesi Pertemuan (Opsional)</label>
+            <div class="file-upload-wrapper">
+              <input type="file" id="input-meeting-file" class="file-input-hidden"
+                accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,.txt,.png,.jpg,.jpeg">
+              <label for="input-meeting-file" class="file-upload-dropzone" id="dropzone-meeting">
+                <span class="upload-icon">📁</span>
+                <div class="upload-text">
+                  <strong>Pilih Dokumen Sesi</strong> atau seret file ke sini
+                  <small>Slide PPT, Modul PDF, RPS, Silabus, Dokumen (Maks. 50MB)</small>
+                </div>
+              </label>
+              <div class="file-selected-info hidden" id="file-info-meeting">
+                <span class="file-icon">📄</span>
+                <span class="file-name" id="file-name-meeting"></span>
+                <span class="file-size-badge" id="file-size-meeting"></span>
+                <button type="button" class="btn-remove-file" id="btn-remove-meeting-file"
+                  title="Hapus file">&times;</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Atau Link Dokumen / Google Drive Sesi (Opsional)</label>
+            <input type="url" id="input-meeting-link" class="form-control" placeholder="https://drive.google.com/...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="modal-add-meeting">Batal</button>
+          <button type="submit" class="btn-primary" id="btn-submit-meeting">Simpan Pertemuan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 2: TAMBAH / EDIT MATERI KULIAH
+       ========================================== -->
+  <div class="modal-overlay" id="modal-add-material">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-material-title">📖 Tambah Materi Perkuliahan</h3>
+        <button class="modal-close-btn" data-close-modal="modal-add-material">&times;</button>
+      </div>
+      <form id="form-add-material">
+        <input type="hidden" id="target-meeting-id-material">
+        <input type="hidden" id="edit-item-id-material">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Judul Materi / Slide / Bahan Ajar <span class="required">*</span></label>
+            <input type="text" id="input-material-title" class="form-control" required
+              placeholder="Contoh: Slide Bab 3 - Class & Sequence Diagram.pdf">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Catatan / Deskripsi Singkat</label>
+            <textarea id="input-material-note" class="form-control"
+              placeholder="Tuliskan catatan penting materi ini..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Unggah Dokumen / Slide Materi (Opsional)</label>
+            <div class="file-upload-wrapper">
+              <input type="file" id="input-material-file" class="file-input-hidden"
+                accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,.txt,.png,.jpg,.jpeg">
+              <label for="input-material-file" class="file-upload-dropzone" id="dropzone-material">
+                <span class="upload-icon">📁</span>
+                <div class="upload-text">
+                  <strong>Pilih Dokumen</strong> atau seret file ke sini
+                  <small>PDF, PPT, Word, Excel, ZIP (Maks. 50MB)</small>
+                </div>
+              </label>
+              <div class="file-selected-info hidden" id="file-info-material">
+                <span class="file-icon">📄</span>
+                <span class="file-name" id="file-name-material"></span>
+                <span class="file-size-badge" id="file-size-material"></span>
+                <button type="button" class="btn-remove-file" id="btn-remove-material-file"
+                  title="Hapus file">&times;</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Atau Link Google Drive / URL Materi (Opsional)</label>
+            <input type="url" id="input-material-link" class="form-control" placeholder="https://drive.google.com/...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="modal-add-material">Batal</button>
+          <button type="submit" class="btn-primary" id="btn-submit-material">Simpan Materi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 3: TAMBAH / EDIT TUGAS INDIVIDU
+       ========================================== -->
+  <div class="modal-overlay" id="modal-add-task-indiv">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-task-indiv-title">👤 Tambah Tugas Individu</h3>
+        <button class="modal-close-btn" data-close-modal="modal-add-task-indiv">&times;</button>
+      </div>
+      <form id="form-add-task-indiv">
+        <input type="hidden" id="target-meeting-id-task-indiv">
+        <input type="hidden" id="edit-item-id-task-indiv">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Judul Tugas Individu <span class="required">*</span></label>
+            <input type="text" id="input-task-indiv-title" class="form-control" required
+              placeholder="Contoh: Resume Bab 2 Analisis Kebutuhan">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Instruksi & Keterangan Pengerjaan</label>
+            <textarea id="input-task-indiv-desc" class="form-control"
+              placeholder="Format dokumen, jumlah halaman, dan ketentuan pengumpulan..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Batas Waktu Pengumpulan (Deadline) <span class="required">*</span></label>
+            <input type="date" id="input-task-indiv-deadline" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lampirkan Dokumen Tugas (Opsional)</label>
+            <div class="file-upload-wrapper">
+              <input type="file" id="input-task-indiv-file" class="file-input-hidden"
+                accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,.txt,.png,.jpg,.jpeg">
+              <label for="input-task-indiv-file" class="file-upload-dropzone" id="dropzone-task-indiv">
+                <span class="upload-icon">📁</span>
+                <div class="upload-text">
+                  <strong>Pilih Dokumen</strong> atau seret file ke sini
+                  <small>PDF, Word, PPT, Excel, ZIP (Maks. 50MB)</small>
+                </div>
+              </label>
+              <div class="file-selected-info hidden" id="file-info-task-indiv">
+                <span class="file-icon">📄</span>
+                <span class="file-name" id="file-name-task-indiv"></span>
+                <span class="file-size-badge" id="file-size-task-indiv"></span>
+                <button type="button" class="btn-remove-file" id="btn-remove-task-indiv-file"
+                  title="Hapus file">&times;</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Atau Link Google Drive / Cloud URL (Opsional)</label>
+            <input type="url" id="input-task-indiv-link" class="form-control"
+              placeholder="https://drive.google.com/...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="modal-add-task-indiv">Batal</button>
+          <button type="submit" class="btn-primary" id="btn-submit-task-indiv">Simpan Tugas Individu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 4: TAMBAH / EDIT TUGAS KELOMPOK
+       ========================================== -->
+  <div class="modal-overlay" id="modal-add-task-group">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-task-group-title">👥 Tambah Tugas Kelompok</h3>
+        <button class="modal-close-btn" data-close-modal="modal-add-task-group">&times;</button>
+      </div>
+      <form id="form-add-task-group">
+        <input type="hidden" id="target-meeting-id-task-group">
+        <input type="hidden" id="edit-item-id-task-group">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Judul Tugas Kelompok <span class="required">*</span></label>
+            <input type="text" id="input-task-group-title" class="form-control" required
+              placeholder="Contoh: Pembuatan Dokumen SRS & Mockup Sistem">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pembagian Kelompok & Keterangan Tugas</label>
+            <textarea id="input-task-group-desc" class="form-control"
+              placeholder="Nama anggota kelompok (misal: Salwa, dkk) dan pembagian peran..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Batas Waktu Pengumpulan (Deadline) <span class="required">*</span></label>
+            <input type="date" id="input-task-group-deadline" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lampirkan Dokumen Tugas Kelompok (Opsional)</label>
+            <div class="file-upload-wrapper">
+              <input type="file" id="input-task-group-file" class="file-input-hidden"
+                accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,.txt,.png,.jpg,.jpeg">
+              <label for="input-task-group-file" class="file-upload-dropzone" id="dropzone-task-group">
+                <span class="upload-icon">📁</span>
+                <div class="upload-text">
+                  <strong>Pilih Dokumen</strong> atau seret file ke sini
+                  <small>PDF, Word, PPT, Excel, ZIP (Maks. 50MB)</small>
+                </div>
+              </label>
+              <div class="file-selected-info hidden" id="file-info-task-group">
+                <span class="file-icon">📄</span>
+                <span class="file-name" id="file-name-task-group"></span>
+                <span class="file-size-badge" id="file-size-task-group"></span>
+                <button type="button" class="btn-remove-file" id="btn-remove-task-group-file"
+                  title="Hapus file">&times;</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Atau Link Google Drive / Cloud URL (Opsional)</label>
+            <input type="url" id="input-task-group-link" class="form-control"
+              placeholder="https://drive.google.com/...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="modal-add-task-group">Batal</button>
+          <button type="submit" class="btn-primary" id="btn-submit-task-group">Simpan Tugas Kelompok</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 5: KONFIRMASI HAPUS
+       ========================================== -->
+  <div class="modal-overlay" id="modal-confirm-delete">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: var(--accent-rose);">⚠️ Konfirmasi Penghapusan</h3>
+        <button class="modal-close-btn" data-close-modal="modal-confirm-delete">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="delete-confirm-message" style="font-size: 0.95rem; color: var(--text-main); line-height: 1.5;">
+          Apakah Anda yakin ingin menghapus data ini? Tindakan ini tidak dapat dibatalkan.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="modal-confirm-delete">Batal</button>
+        <button type="button" class="btn-danger" id="btn-execute-delete">Hapus Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 6: FORMULIR PENGUMPULAN TUGAS (SUBMISSION)
+       ========================================== -->
+  <div class="modal-overlay" id="modal-submit-task">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">📤 Formulir Pengumpulan Tugas</h3>
+        <button class="modal-close-btn" data-close-modal="modal-submit-task">&times;</button>
+      </div>
+      <form id="form-submit-task">
+        <div class="modal-body">
+          <input type="hidden" id="submit-task-course-id">
+          <input type="hidden" id="submit-task-meeting-id">
+          <input type="hidden" id="submit-task-id">
+          <input type="hidden" id="submit-task-type">
+
+          <div class="submit-task-summary" id="submit-task-summary">
+            <!-- Menampilkan nama MK, judul tugas, dan status deadline -->
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="submit-task-note">Catatan / Link Pengumpulan Tugas (Opsional)</label>
+            <textarea id="submit-task-note" class="form-control" rows="2"
+              placeholder="Tuliskan link Google Drive / GitHub repo / keterangan pengumpulan tugas..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Lampiran Dokumen Hasil Tugas (Opsional - Disimpan di IndexedDB)</label>
+            <div class="file-upload-wrapper">
+              <input type="file" id="input-submit-task-file" class="file-input-hidden"
+                accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,.txt,.png,.jpg,.jpeg">
+              <label for="input-submit-task-file" class="file-upload-dropzone" id="submit-task-upload-dropzone">
+                <span class="upload-icon">📁</span>
+                <div class="upload-text">
+                  <strong>Pilih Dokumen Hasil Pengerjaan</strong> atau seret file ke sini
+                  <small>Format didukung: PDF, DOCX, ZIP, PPT, XLSX, Gambar (Maks. 50MB)</small>
+                </div>
+              </label>
+              <div class="file-selected-info hidden" id="submit-task-file-info">
+                <span class="file-icon" id="submit-task-file-icon">📄</span>
+                <span class="file-name" id="submit-task-file-name">file.pdf</span>
+                <span class="file-size-badge" id="submit-task-file-size">1.2 MB</span>
+                <button type="button" class="btn-remove-file" id="btn-remove-submit-task-file"
+                  title="Hapus file">&times;</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkbox-confirm-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="check-confirm-submission" checked>
+              <span>Konfirmasi bahwa tugas ini sudah dikerjakan & ditandai sudah dikumpulkan</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="modal-submit-task">Batal</button>
+          <button type="submit" class="btn-primary" id="btn-save-task-submission">
+            <span>✓ Simpan & Kumpulkan Sekarang</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notifications -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Tugas Mandiri Analisis & Desain Perangkat Lunak (ADPL)</strong> | Salwa Della Amalia (NIM: 240511150 -
+        S1 Teknik Informatika)
+      </div>
+      <div>
+        <button class="btn-reset-data" id="btn-reset-demo" title="Reset semua data ke pengaturan awal">Reset Data
+          Demo</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Confetti Celebration Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/file-storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
